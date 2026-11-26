@@ -21,4 +21,7 @@ check('2 3\n@**\n.**\nR\nR\nR\nD\nL\nU\n',
 check('1 3\n@..\nR\nN\n',
       'Round: 1\n.@.\nGame Over\nScore: 2\n')
 check('1 20\n@...................\nL\nN\n', 'Game Over\nScore: 1\n')
-print('7 regression cases passed')
+check('2 2\n@*\n**\nR\nR\nD\nL\nU\nL\n',
+      'Round: 1\no@\n**\nRound: 2\noo\n*@\n'
+      'Round: 3\noo\n@o\nRound: 4\n@o\noo\nGame Over\nScore: 8\n')
+print('8 regression cases passed')

@@ -57,12 +57,14 @@ struct Snake {
         if (head.first < 0 || head.first >= get_height(map) ||
             head.second < 0 || head.second >= get_width(map) ||
             is_wall(map, head.first, head.second)) return false;
-        for (const auto& cell : body) {
-            if (cell == head) return false;
+        const bool grows = is_food(map, head.first, head.second);
+        // A non-growing move vacates the old tail at the same time.
+        const int occupied = get_length() - (grows ? 0 : 1);
+        for (int i = 0; i < occupied; ++i) {
+            if (body[i] == head) return false;
         }
 
         // Commit the move only after all collision checks pass.
-        const bool grows = is_food(map, head.first, head.second);
         body.push_front(head);
         if (grows) eat_food(map, head.first, head.second);
         else body.pop_back();
